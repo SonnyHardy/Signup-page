@@ -1,0 +1,377 @@
+
+body {
+  --color-base-100: oklch(97.788% 0.004 56.375);
+  --color-base-200: oklch(93.982% 0.007 61.449);
+  --color-base-300: oklch(91.586% 0.006 53.44);
+  --color-base-content: oklch(23.574% 0.066 313.189);
+  --color-primary: oklch(85% 0.138 181.071);
+  --color-primary-content: oklch(43% 0.078 188.216);
+  --color-secondary: oklch(89% 0.061 343.231);
+  --color-secondary-content: oklch(45% 0.187 3.815);
+  --color-accent: oklch(90% 0.076 70.697);
+  --color-accent-content: oklch(47% 0.157 37.304);
+  --color-neutral: oklch(27% 0.006 286.033);
+  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-info: oklch(68% 0.169 237.323);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(69% 0.17 162.48);
+  --color-success-content: oklch(26% 0.051 172.552);
+  --color-warning: oklch(79% 0.184 86.047);
+  --color-warning-content: oklch(28% 0.066 53.813);
+  --color-error: oklch(64% 0.246 16.439);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 1;
+  --noise: 0;
+}
+
+
+/* Main container styles */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background-color: var(--color-base-200);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Make everything responsive by default */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+
+/* Card styles */
+.card {
+  width: 100%;
+  max-width: 450px;
+  background-color: var(--color-base-100);
+  border-radius: var(--radius-box);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--color-base-content);
+}
+
+.subtitle {
+  color: rgba(var(--color-base-content), 0.7);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Social login buttons */
+.social-login {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Form styles */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-error-message {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  min-height: 1.2rem;
+  display: block;
+  width: 100%;
+  text-align: left;
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+/* Password field styles */
+.password-input-wrapper {
+  margin-bottom: 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(var(--color-base-content), 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.password-toggle:hover {
+  color: rgba(var(--color-base-content), 0.7);
+}
+
+/* Password strength indicator */
+.password-strength {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.strength-bar {
+  height: 6px;
+  background-color: var(--color-base-300);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.strength-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+  background-color: var(--color-primary);
+}
+
+.strength-bar.weak::before {
+  width: 33%;
+  background-color: var(--color-error);
+}
+
+.strength-bar.medium::before {
+  width: 66%;
+  background-color: var(--color-warning);
+}
+
+.strength-bar.strong::before {
+  width: 100%;
+  background-color: var(--color-success);
+}
+
+.strength-text {
+  font-size: 0.8rem;
+  color: rgba(var(--color-base-content), 0.7);
+}
+
+/* Tooltip styles */
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-base-content), 0.1);
+  color: rgba(var(--color-base-content), 0.7);
+  cursor: pointer;
+}
+
+.tooltip {
+  visibility: hidden;
+  position: absolute;
+  bottom: 125%;
+  right: 0;
+  max-width: 240px;
+  width: max-content;
+  background-color: var(--color-base-300);
+  color: var(--color-base-content);
+  text-align: center;
+  border-radius: var(--radius-box);
+  padding: 0.75rem;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  font-size: 0.8rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--color-base-300) transparent transparent transparent;
+}
+
+.tooltip-wrapper:hover .tooltip,
+.tooltip-wrapper:focus .tooltip,
+.tooltip-wrapper:active .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Fix tooltip position on mobile */
+@media (max-width: 480px) {
+  .tooltip {
+    right: -110px;
+    width: 220px;
+  }
+
+  .tooltip::after {
+    right: 115px;
+  }
+}
+
+/* Terms text */
+.terms-text {
+  font-size: 0.8rem;
+  color: rgba(var(--color-base-content), 0.7);
+  max-width: 90%;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Input validation styles */
+.input.invalid {
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+.input.valid {
+  border-color: var(--color-success) !important;
+  box-shadow: 0 0 0 1px var(--color-success);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 1rem 0.5rem;
+    min-height: calc(100vh - 20px); /* Prevent overflow on small screens */
+  }
+
+  .card {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .card-body {
+    padding: 1.5rem 1rem !important;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .social-login button span {
+    font-size: 0.9rem;
+  }
+
+  /* Adjust form elements for mobile */
+  .form-control {
+    margin-top: 1rem;
+  }
+
+  .input {
+    font-size: 0.95rem;
+    height: 2.75rem;
+  }
+
+  /* Better spacing for error messages on mobile */
+  .input-error-message {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+  }
+
+  .password-strength {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Additional mobile-friendly styles */
+@media (max-width: 320px) {
+  .tooltip {
+    width: 180px;
+    right: -60px;
+    font-size: 0.7rem;
+    padding: 0.5rem;
+  }
+
+  .tooltip::after {
+    right: 75px;
+  }
+
+  .card {
+    margin: 0;
+    border-radius: 0.75rem;
+  }
+
+  .card-body {
+    padding: 1.25rem 0.75rem !important;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .social-login button {
+    font-size: 0.8rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .divider {
+    margin: 0.75rem 0;
+  }
+
+  .terms-text {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+}
+
+/* Focus states */
+.input:focus {
+  outline: none;
+}
+
+/* Button hover effects */
+.btn:hover {
+  transform: translateY(-1px);
+  transition: transform 0.2s ease;
+}
+
+/* Smooth transitions */
+* {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Custom scrollbar for mobile */
+@media (max-width: 768px) {
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
